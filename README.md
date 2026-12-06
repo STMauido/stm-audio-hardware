@@ -5,8 +5,36 @@ Kartlar **Altium Designer** ile çizildi. Her klasörde şema / 3B görünüm PD
 
 | Klasör | Kart | Durum |
 |---|---|---|
+| [`Wi-Fi_Remote_File/`](Wi-Fi_Remote_File) | Wi-Fi dokunmatik kumanda (ESP32-S3, 3,5" ekran, pil) | Çizildi |
 | [`Encoder_File/`](Encoder_File) | Encoder LED halkası (24 adet WS2812) | Çizildi (ENC_V1.0.0) |
 | [`adc_fm_module/`](adc_fm_module) | AUX girişi (ADC) + FM radyo modülü | Geliştiriliyor |
+
+---
+
+## Wi-Fi dokunmatik kumanda — `Wi-Fi_Remote_File/`
+
+Cihazı koltuktan yönetmek için kendi ekranı olan pilli el kumandası: çalan radyonun / şarkının kapağı,
+istasyon ve şarkı listeleri, ses, Bluetooth; içindeki kızılötesi verici ile amfi ve televizyon kumandası
+(tuşları gerçek kumandadan öğrenir). Cihaza Wi-Fi ile bağlanır, yazılımını cihaz üzerinden günceller.
+
+Şema 4 sayfa:
+
+| Sayfa | İçerik |
+|---|---|
+| **MAIN** | ESP32-S3-WROOM-1 (N16R8), 3,5" ILI9488 SPI ekran (arka ışık PWM ile), dokunmatik için 6 pinli FPC konnektör (I²C), PCF8563 RTC + 32,768 kHz kristal + CR1220 yedek pil, TSOP57338 IR alıcı, 3 mm IR LED (P-MOSFET sürücülü), piezo tuş sesi (PKLCS1212, ters fazlı), 3 yönlü sürgülü ses düğmesi (tripod thumbwheel) |
+| **UART** | USB-C, CH343P USB-seri dönüştürücü, otomatik programlama (DTR / RTS → EN / GPIO0), RESET ve BOOT düğmeleri |
+| **BATTERY** | IP2312 Li-ion şarj entegresi (şarj / doldu LED'leri GPIO ile okunur), INA219 akım / gerilim ölçümü (0,01 Ω şönt), 1,5 A sıfırlanabilir sigorta, pil konnektörü |
+| **DC_DC** | TPS63000 yükseltici / düşürücü (buck-boost) 3,3 V; güç düğmesi + yazılımla tutulan güç mandalı (VDD_ON) |
+
+Başlıca GPIO'lar: ekran CS 4 · DC 5 · MOSI 6 · SCK 7 · arka ışık 15; I²C SDA 13 · SCL 14; ses düğmesi 16 / 17 / 18;
+IR alıcı 11 · verici 12; piezo 21 / 38; şarj LED'leri 39 / 40; güç tutma 8.
+
+| Dosya | İçerik |
+|---|---|
+| `cm5player_remote.pdf` | Şema (4 sayfa), PCB yerleşimi ve malzeme listesi (BOM) |
+| `cm5player_remote.step` | 3B model (kutu tasarımı için) |
+| `cm5player_remote_3d.pdf` | 3B görünüm (yalnızca Adobe Acrobat Reader'da görünür) |
+| `PCB_File/` | Altium proje dosyaları (`.PrjPcb`, 4 × `.SchDoc`, `.PcbDoc`) |
 
 ---
 
